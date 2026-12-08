@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ApexFormNext — Next Level Form Desk</title>
+<style>
+:root { --bg:#0a0a0c; --panel:#141418; --accent:#ff4d4d; --accent2:#4d9fff; --text:#eee; --dim:#888; --good:#4caf50; }
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 16px; max-width: 1100px; margin-inline: auto; }
+h1 { font-size: 1.8rem; margin: 0 0 4px; letter-spacing: -0.5px; }
+.sub { color: var(--dim); font-size: 0.9rem; margin-bottom: 16px; }
+#status { background: var(--panel); padding: 10px 12px; border-radius: 6px; margin: 12px 0; min-height: 1.4em; border-left: 3px solid var(--accent); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+label { font-size: 0.85rem; color: var(--dim); }
+input, select { background: #111; color: var(--text); border: 1px solid #333; padding: 6px 8px; border-radius: 4px; }
+button { background: #222; color: white; border: 1px solid #444; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: 500; }
+button:hover { background: #333; }
+button.primary { background: var(--accent); border-color: var(--accent); }
+button.ghost { background: transparent; }
+#playhead-container { background: #222; height: 10px; border-radius: 5px; margin: 12px 0; overflow: hidden; position: relative; }
+#playhead { height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent)); width: 0%; position: absolute; left: 0; }
+.chair { background: var(--panel); padding: 12px; border-radius: 8px; margin: 12px 0; }
+.steps { display: flex; gap: 2px; flex-wrap: wrap; margin-top: 8px; }
+.step { width: 22px; height: 22px; background: #222; border-radius: 2px; cursor: pointer; font-size: 9px; display: flex; align-items: center; justify-content: center; }
+.step.on { background: var(--accent2); }
+.step.strong { background: var(--accent); }
+#tap-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.92); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; cursor: pointer; z-index: 100; text-align: center; padding: 20px; }
+.midi-status { font-size: 0.8rem; color: var(--accent2); margin-left: 8px; }
+.missing { color: #f66; font-weight: 600; }
+.note { font-size: 0.8rem; color: var(--dim); margin-top: 20px; }
+.progress { height: 6px; background: #222; border-radius: 3px; margin: 8px 0; overflow: hidden; }
+#progressBar { height: 100%; background: var(--good); width: 0%; }
+</style>
+</head>
+<body>
+<div id="tap-overlay">Tap to start audio<br><small style="font-size:0.7em;color:#aaa">Unlocks AudioContext + Web MIDI. Hardware keyboard required for live play.</small></div>
+
+<h1>ApexFormNext <span style="color:var(--accent)">Elevated</span></h1>
+<p class="sub">Multi-section form desk. Piano chord bed + piano arp + scale-locked melody + bass synth + drum synth. Your BPM, key, 4-chords first. Editable step grids. Exact 24-bit folded-tail WAV + multi-track MIDI. Free.</p>
+
+<div id="status">Loading piano samples…</div>
+<div class="progress"><div id="progressBar"></div></div>
+
+<div class="controls">
+  <label>BPM <input id="bpm" type="number" min="60" max="180" value="92" style="width:70px"></label>
+  <label>Key <select id="key">
+    <option value="0">C</option><option value="1">C#</option><option value="2">D</option><option value="3">D#</option>
+    <option value="4">E</option><option value="5">F</option><option value="6">F#</option><option value="7">G</option>
+    <option value="8">G#</option><option value="9">A</option><option value="10">A#</option><option value="11">B</option>
+  </select></label>
+  <label>Chords <input id="chords" type="text" value="Am F C G" style="width:180px"></label>
+  <label>Bars <select id="bars"><option>4</option><option selected>8</option><option>16</option></select></label>
+  <label>Form <select id="form">
+    <option value="standard">Standard</option>
+    <option value="versechorus">Verse/Chorus</option>
+    <option value="crashbuild">CrashBuild</option>
+    <option value="loop">Loop</option>
+  </select></label>
+  <span id="midi-status" class="midi-status">MIDI: waiting…</span>
+</div>
+
+<div>
+  <button id="play" class="primary">Play</button>
+  <button id="stop">Stop</button>
+  <button id="export-wav" class="ghost">Export WAV (loop)</button>
+  <button id="export-tail" class="ghost">WAV + tail</button>
+  <button id="export-midi" class="ghost">Export MIDI</button>
+</div>
+
+<div id="playhead-container"><div id="playhead"></div></div>
+<div id="sectionLabel">Section: —</div>
+<div id="currentChord">Chord: —</div>
+
+<div id="grids"></div>
+
+<div class="note">
+  iOS: silent switch mutes Web Audio. Hardware MIDI keyboard for live melody (on-screen is fallback). Click steps to toggle. Swing/humanize live only. Samples: Meta Open Sound piano pinned to SHA 514c926efecdb3c7812bf00eedf8e5c8d61dd681. Bass/drums are honest synths. 48 kHz 24-bit folded-tail. Free — no license gate.
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
